@@ -6,12 +6,116 @@
         "description": "Select a location from your existing Moen Flo integration.",
         "data": {
           "location": "Flo location"
+        },
+        "data_description": {
+          "location": "Choose the location whose warning and critical alerts you want to monitor."
         }
       }
     },
     "abort": {
       "no_flo": "Set up the built-in Flo integration first.",
       "already_configured": "This location is already configured."
+    },
+    "error": {
+      "cannot_connect": "Cannot retrieve alerts. Check the built-in Flo integration and retry.",
+      "invalid_location": "Choose a loaded location."
+    }
+  },
+  "exceptions": {
+    "location": {
+      "message": "Select a loaded Flo Alerts location"
+    },
+    "fetch": {
+      "message": "Unable to retrieve Flo alerts"
+    },
+    "changed": {
+      "message": "Alerts changed. Refresh and review"
+    },
+    "ack": {
+      "message": "Acknowledgement failed or could not be verified. Check alerts before retrying"
+    },
+    "guards": {
+      "message": "Valve and physical leak sensors must be specified"
+    },
+    "leak": {
+      "message": "Physical leak detected or sensor unavailable. Water remains off"
+    },
+    "closed": {
+      "message": "Valve is not confirmed closed"
+    },
+    "match": {
+      "message": "No matching automatic shutoff alert. Water remains off"
+    },
+    "verify": {
+      "message": "Unable to verify acknowledgement. Refresh before retrying"
+    },
+    "remaining": {
+      "message": "Some alerts remain outstanding. Review the refreshed list"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_alerts": {
+        "name": "Active alerts"
+      }
+    }
+  },
+  "services": {
+    "get_alerts": {
+      "name": "Get alerts",
+      "description": "Retrieve outstanding Flo alerts.",
+      "fields": {
+        "location_id": {
+          "name": "Location ID"
+        }
+      }
+    },
+    "clear_alert": {
+      "name": "Acknowledge alert",
+      "description": "Acknowledge an investigated alarm type without requesting snooze.",
+      "fields": {
+        "location_id": {
+          "name": "Location ID"
+        },
+        "alarm_id": {
+          "name": "Alarm type ID"
+        },
+        "event_ids": {
+          "name": "Reviewed event IDs"
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh alerts",
+      "description": "Refresh the outstanding alert sensor.",
+      "fields": {
+        "location_id": {
+          "name": "Location id"
+        }
+      }
+    },
+    "clear_all_alerts": {
+      "name": "Acknowledge all reviewed alerts",
+      "description": "Acknowledge only if the reviewed outstanding event list is unchanged.",
+      "fields": {
+        "location_id": {
+          "name": "Location id"
+        },
+        "event_ids": {
+          "name": "Event ids"
+        },
+        "restore_water": {
+          "name": "Restore water supply",
+          "description": "Explicitly request reopening after an investigated automatic shutoff."
+        },
+        "valve_entity_id": {
+          "name": "Flo valve"
+        },
+        "leak_sensor_ids": {
+          "name": "Physical leak sensors",
+          "description": "All selected sensors must report dry before restoration."
+        }
+      }
     }
   }
 }

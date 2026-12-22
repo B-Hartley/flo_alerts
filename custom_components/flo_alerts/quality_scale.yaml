@@ -1,0 +1,168 @@
+# Platinum self-assessment for a custom integration. No official HA rating.
+rules:
+  # Bronze
+  action-setup:
+    status: done
+    comment: "Registered in async_setup independently of loaded entries."
+  appropriate-polling:
+    status: done
+    comment: "Single coordinator poll per minute."
+  brands:
+    status: done
+    comment: "Local icon and high-resolution icon included in brand/."
+  common-modules:
+    status: done
+    comment: "Shared calls and response validation in api.py."
+  config-flow:
+    status: done
+    comment: "UI validates an existing Flo location."
+  config-flow-test-coverage:
+    status: done
+    comment: "tests/ha_integration.py exercises all flow statements and branches."
+  dependency-transparency:
+    status: done
+    comment: "No separate requirements. Built-in Flo supplies aioflo."
+  docs-actions:
+    status: done
+    comment: "README documents all actions and their fields."
+  docs-conditions:
+    status: exempt
+    comment: "No custom conditions."
+  docs-high-level-description:
+    status: done
+    comment: "README describes purpose and data sources."
+  docs-installation-instructions:
+    status: done
+    comment: "README includes prerequisites, setup and installation."
+  docs-removal-instructions:
+    status: done
+    comment: "README covers removal and retained data."
+  docs-triggers:
+    status: exempt
+    comment: "No custom triggers."
+  entity-event-setup:
+    status: done
+    comment: "CoordinatorEntity owns listeners."
+  entity-unique-id:
+    status: done
+    comment: "Stable location and metric identifier."
+  has-entity-name:
+    status: done
+    comment: "Sensor uses translated name relative to the device."
+  runtime-data:
+    status: done
+    comment: "Typed entry.runtime_data owns the coordinator."
+  test-before-configure:
+    status: done
+    comment: "Flow confirms the alert endpoint before creating an entry."
+  test-before-setup:
+    status: done
+    comment: "First coordinator refresh precedes platform setup."
+  unique-config-entry:
+    status: done
+    comment: "Location ID prevents duplicates."
+  # Silver
+  action-exceptions:
+    status: done
+    comment: "Validation and operational errors use translated HA exceptions."
+  config-entry-unloading:
+    status: done
+    comment: "Sensor platform unload covered by runtime tests."
+  docs-configuration-parameters:
+    status: exempt
+    comment: "No options. Location is the entry identity."
+  docs-installation-parameters:
+    status: done
+    comment: "README explains required inputs and identity selection."
+  entity-unavailable:
+    status: done
+    comment: "Coordinator failure makes the count unavailable."
+  integration-owner:
+    status: done
+    comment: "B-Hartley in manifest."
+  log-when-unavailable:
+    status: done
+    comment: "Coordinator logs transitions to failure and recovery."
+  parallel-updates:
+    status: done
+    comment: "Sensor platform declares zero for coordinator updates."
+  reauthentication-flow:
+    status: exempt
+    comment: "Authentication belongs to built-in Flo."
+  test-coverage:
+    status: done
+    comment: "scripts/check_coverage.py enforces over 95 percent per module and full flow and diagnostics coverage."
+  # Gold
+  devices:
+    status: done
+    comment: "One service device per location."
+  diagnostics:
+    status: done
+    comment: "Allowlisted aggregate diagnostics tested without private content."
+  discovery:
+    status: exempt
+    comment: "Location selection depends on an already configured Flo account."
+  discovery-update-info:
+    status: exempt
+    comment: "No discoverable network endpoint."
+  docs-data-update:
+    status: done
+    comment: "README describes refresh timing and data source."
+  docs-examples:
+    status: done
+    comment: "README includes runnable YAML."
+  docs-known-limitations:
+    status: done
+    comment: "README identifies limitations and dependencies."
+  docs-supported-devices:
+    status: done
+    comment: "README identifies supported devices or account prerequisites."
+  docs-supported-functions:
+    status: done
+    comment: "README describes entities and functions."
+  docs-troubleshooting:
+    status: done
+    comment: "README covers setup and runtime troubleshooting."
+  docs-use-cases:
+    status: done
+    comment: "README describes monitoring and automation."
+  dynamic-devices:
+    status: exempt
+    comment: "One device per manually selected identity."
+  entity-category:
+    status: exempt
+    comment: "All sensors represent user-facing measurements or records."
+  entity-device-class:
+    status: exempt
+    comment: "No device class for an outstanding alert count."
+  entity-disabled-by-default:
+    status: exempt
+    comment: "A single primary alert count."
+  entity-translations:
+    status: done
+    comment: "Sensor names use translation keys."
+  exception-translations:
+    status: done
+    comment: "Translated action, validation and setup errors."
+  icon-translations:
+    status: done
+    comment: "Sensor icons in icons.json."
+  reconfiguration-flow:
+    status: exempt
+    comment: "Location is immutable. Built-in Flo manages connection settings."
+  repair-issues:
+    status: exempt
+    comment: "Upstream Flo owns account recovery. Transient polling failures automatically retry."
+  stale-devices:
+    status: exempt
+    comment: "One entry-owned device. No independently discovered devices."
+  # Platinum
+  async-dependency:
+    status: done
+    comment: "Reuses the asynchronous client from built-in Flo."
+  inject-websession:
+    status: done
+    comment: "Built-in Flo injects the HA web session into its client."
+  strict-typing:
+    status: done
+    comment: "Strict mypy checks all integration modules using pyproject.toml."

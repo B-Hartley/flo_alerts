@@ -1,8 +1,8 @@
 """Test alert endpoint behavior without a live account."""
 
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
 from unittest.mock import AsyncMock
 
 spec = importlib.util.spec_from_file_location(
